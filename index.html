@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    #corredor {
+      width: 40px;
+      height: 40px;
+      background-color: blue;
+      position: relative;
+      left: 0px;
+    }
+  </style>
+</head>
+<body>
+  <p id="mensaje">Presiona Espacio para llegar al borde (otra tecla = pierdes)</p>
+  <div id="corredor"></div>
+
+  <script>
+    const corredor = document.getElementById('corredor');
+    const mensaje = document.getElementById('mensaje');
+    let posicion = 0;
+
+    document.addEventListener('keydown', (e) => {
+      if (e.code === 'Space') {
+        posicion += 20;
+        corredor.style.left = posicion + 'px'; // Atributo CSS
+      } else {
+        mensaje.textContent = '¡Perdiste! Te equivocaste de tecla.'; // Interacción HTML
+        corredor.style.backgroundColor = 'red'; // Atributo CSS
+      }
+
+      if (posicion >= window.innerWidth - 50) {
+        mensaje.textContent = '¡Ganaste!'; // Interacción HTML
+        corredor.style.backgroundColor = 'green'; // Atributo CSS
+      }
+    });
+  </script>
+</body>
+</html>
